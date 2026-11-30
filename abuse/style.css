@@ -1,0 +1,11 @@
+.abuse-card { max-width: 620px; padding: 30px; }
+.abuse-card .avatar { margin-top: 24px; }
+.abuse-card h2 { margin: 18px 0 5px; font-size: 24px; letter-spacing: -.035em; }
+.abuse-card > p { margin: 0; color: var(--muted); font-size: 13px; }
+.abuse-card .panel-divider { margin-top: 24px; }
+.abuse-actions { margin-top: 25px; }
+
+@media (max-width: 640px) {
+  .abuse-card { padding: 23px 19px; }
+  .abuse-actions .button { width: 100%; }
+}

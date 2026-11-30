@@ -1,0 +1,12 @@
+.page-contact-layout { grid-template-columns: minmax(0, 1fr) 278px; }
+.page-contact-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+@media (max-width: 900px) {
+  .page-contact-layout { grid-template-columns: minmax(0, 1fr) 245px; }
+  .page-contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .page-contact-layout { grid-template-columns: 1fr; }
+  .page-contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+}
