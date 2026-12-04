@@ -25,32 +25,31 @@ if (searchInput && emptyState) {
   });
 }
 
-const greeting = document.querySelector("#greeting-translation");
-const translations = [
-  { text: "Welcome!", language: "en" },
-  { text: "¡Bienvenidos!", language: "es" },
-  { text: "Bienvenue !", language: "fr" },
-  { text: "欢迎！", language: "zh-Hans" },
-  { text: "أهلاً وسهلاً", language: "ar" },
-  { text: "स्वागत है!", language: "hi" },
-  { text: "Boas-vindas!", language: "pt" },
-  { text: "ようこそ！", language: "ja" },
-  { text: "Willkommen!", language: "de" },
-  { text: "Добро пожаловать!", language: "ru" },
-  { text: "Benvenuti!", language: "it" },
-];
+const peerSearchInput = document.querySelector("#peer-search");
+const peerEmptyState = document.querySelector("#peer-empty");
 
-if (greeting && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  let currentTranslation = 0;
+if (peerSearchInput && peerEmptyState) {
+  peerSearchInput.addEventListener("input", () => {
+    const query = peerSearchInput.value.trim().toLowerCase();
+    const peerRows = [...document.querySelectorAll("#peer-list tr[data-peer]")];
+    let visibleCount = 0;
 
-  window.setInterval(() => {
-    greeting.classList.add("is-changing");
-    window.setTimeout(() => {
-      currentTranslation = (currentTranslation + 1) % translations.length;
-      const translation = translations[currentTranslation];
-      greeting.textContent = translation.text;
-      greeting.lang = translation.language;
-      greeting.classList.remove("is-changing");
-    }, 180);
-  }, 2600);
+    for (const row of peerRows) {
+      const matches = row.textContent.toLowerCase().includes(query);
+      row.hidden = !matches;
+      if (matches) visibleCount += 1;
+    }
+
+    peerEmptyState.hidden = visibleCount > 0;
+    peerEmptyState.textContent = peerRows.length > 0 && query
+      ? "No peers match your search."
+      : "No peers have been added yet.";
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
+      event.preventDefault();
+      peerSearchInput.focus();
+    }
+  });
 }
